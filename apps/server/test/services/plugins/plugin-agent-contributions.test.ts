@@ -424,6 +424,12 @@ describe("plugin agent contributions reach thread runtime config", () => {
         reason: "Use the server auth proxy",
         source: { plugin: "env-second" },
       },
+      {
+        name: "BB_THREAD_TOKEN",
+        value: harness.deps.threadTokens.issue(thread.id),
+        reason: "Proves bb CLI calls from this agent come from this thread",
+        source: { core: "thread-token" },
+      },
     ]);
   });
 });
